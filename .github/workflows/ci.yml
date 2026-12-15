@@ -21,6 +21,6 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
-      - run: npm run build
       - run: npx playwright install chromium --with-deps --only-shell
-      - run: npm run test:e2e
+      - name: Build and run browser tests
+        run: npm run test:e2e

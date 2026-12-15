@@ -4,28 +4,6 @@
   padding-block: clamp(1.25rem, 3.5vw, 3rem) 3.5rem;
 }
 
-.record-page:focus-visible,
-.record-link:focus-visible {
-  outline: 2px solid var(--mui-palette-primary-main);
-  outline-offset: -2px;
-}
-
-.record-back {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--mui-palette-primary-main);
-  font-size: 0.875rem;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.record-back:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
 .record-masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(19.5rem, 0.45fr);
@@ -34,17 +12,15 @@
   padding-block: 0 clamp(1.5rem, 4vw, 3.25rem);
 }
 
-.record-page h1,
-.record-note h2 {
-  margin: 0;
-  font-family: var(--record-heading-font, var(--editorial-serif));
-  font-weight: var(--record-heading-weight, 400);
-  letter-spacing: -0.045em;
+.record-masthead .eyebrow {
+  text-transform: none;
+  overflow-wrap: anywhere;
 }
 
-.record-page h1 {
-  font-size: var(--record-heading-size, clamp(2.65rem, 7.1vw, 6.7rem));
-  line-height: 0.98;
+.record-masthead h1 {
+  margin: 0;
+  font: 400 clamp(2.5rem, 6vw, 5.5rem) / 1 var(--editorial-serif);
+  letter-spacing: -0.045em;
   overflow-wrap: anywhere;
 }
 
@@ -97,82 +73,20 @@
   aspect-ratio: 2.75;
   object-fit: cover;
   object-position: 50% 46%;
-  filter: var(--record-image-filter, none);
 }
 
 .record-panorama figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.3rem 1rem;
+  margin-bottom: 0.75rem;
   padding-block: 0.7rem;
   border-bottom: 1px solid var(--mui-palette-divider);
   color: var(--mui-palette-text-secondary);
   font-size: 0.8125rem;
 }
 
-.record-notes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.48fr);
-  align-items: start;
-  gap: 2rem clamp(2rem, 8vw, 8rem);
-  margin-block: clamp(2rem, 5vw, 4rem);
-}
-
-.record-note h2 {
-  margin-bottom: 0.6rem;
-  font-size: clamp(1.65rem, 3vw, 2.65rem);
-  line-height: 1.12;
-}
-
-.record-note p {
-  max-width: 60ch;
-  margin: 0;
-  color: var(--mui-palette-text-secondary);
-  font-size: 1.0625rem;
-  line-height: 1.75;
-}
-
-.record-note-walk {
-  grid-column: 1;
-}
-
-.record-note-observations {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  padding: 1.4rem 1.5rem 1.6rem;
-  border-inline-start: 2px solid var(--mui-palette-primary-main);
-  background: var(--mui-palette-background-paper);
-}
-
-.record-note-observations h2 {
-  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
-}
-
-.record-end {
-  border-top: 1px solid var(--mui-palette-divider);
-  padding-top: 0.7rem;
-}
-
-.record-page-status {
-  margin-block: 2rem;
-}
-
-.record-page-status h1 {
-  margin-bottom: 1.5rem;
-  font-size: clamp(2.65rem, 6vw, 4.5rem);
-}
-
 @media (max-width: 800px) {
-  .record-masthead,
-  .record-notes {
-    grid-template-columns: 1fr;
+  .record-masthead {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .record-note-observations {
-    grid-area: auto;
-  }
-
   .record-panorama img {
     aspect-ratio: 1.55;
   }

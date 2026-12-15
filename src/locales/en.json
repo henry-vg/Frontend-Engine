@@ -1,9 +1,19 @@
 {
   "siteTitle": "Field Journal",
+  "pageTitle": "{{page}} · {{journal}}",
   "pageDescription": "A field note between land and sea.",
   "language": {
     "label": "Language",
-    "name": "English"
+    "name": "English",
+    "short": "EN",
+    "current": "{{label}} · {{short}} · {{name}}"
+  },
+  "appearance": {
+    "label": "Appearance",
+    "current": "{{label}} · {{mode}}",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   },
   "navigation": {
     "note": "The note",
@@ -17,8 +27,17 @@
     "imageAlt": "Green cliffs above the Atlantic, with headlands fading into the mist.",
     "caption": "Where the cliffs meet the Atlantic."
   },
+  "note": {
+    "title": "Before the tide comes in",
+    "body": "From the cliff top, the path looks unbroken. Closer to the water, some stretches only appear at low tide. It’s worth pausing to watch the water before choosing where to go."
+  },
   "startup": {
     "mockError": "The mock connection could not start. Reload the page to try again."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "There is no page at this address.",
+    "back": "Back to home"
   },
   "records": {
     "title": "Coastal records",
@@ -34,70 +53,18 @@
       "coastalTrail": "Coastal trail"
     }
   },
-  "note": {
-    "title": "Before the tide comes in",
-    "body": "From the cliff top, the path looks unbroken. Closer to the water, some stretches only appear at low tide. It’s worth pausing to watch the water before choosing where to go."
-  },
   "recordDetail": {
     "back": "Back to coastal records",
-    "title": "{{record}} · {{journal}}",
-    "untitled": "{{kind}} · {{id}}",
     "notFound": "Record not found",
     "notFoundDescription": "This entry could not be found in the coastal records.",
     "date": "Observed on",
     "distance": "Distance walked",
-    "terrain": "Terrain",
-    "place": "The place",
-    "walk": "The walk",
-    "observations": "What to look for",
     "photoCaption": "Atlantic cliffs · A view of the coast",
-    "relatedNotes": "About this type of site",
-    "entries": {
-      "ATL-014": {
-        "name": "Cliff Point",
-        "summary": "On the headland, the grass leans inland and the Atlantic opens up in a single sweep.",
-        "terrain": "Grass and exposed rock",
-        "place": "The point sits where a line of grassy cliffs gives way to a rocky spur. Looking back from the ridge, you can see the coast recede in layers, each headland a little paler than the last.",
-        "walk": "I followed the higher path through the grass before turning inland. The ground grew uneven near the rock outcrops, and the wind dropped as soon as the trail dipped behind the ridge.",
-        "observations": "From the top, watch how the swell breaks along the base of the cliffs. Low mats of grass and lichen fill the sheltered cracks in the rock."
-      },
-      "ATL-013": {
-        "name": "The Slate Pools",
-        "summary": "As the tide slipped away, a dark shelf of rock held its own small landscape.",
-        "terrain": "Wet rock and pebbles",
-        "place": "A low rock shelf shelters a chain of shallow pools. The rock looks almost black when wet, which makes the olive-green seaweed easier to pick out.",
-        "walk": "I crossed the upper shingle and stopped where the flat shelf began. The short distance left plenty of time to pause along the edge and see what the receding water had left behind.",
-        "observations": "Small ripples can give away a shrimp hiding under the weed. Give your eyes time to adjust before looking into the deeper pockets."
-      },
-      "ATL-012": {
-        "name": "The Gorse Trail",
-        "summary": "A narrow track through the gorse connects sheltered hollows with long views out to sea.",
-        "terrain": "Packed earth and gravel",
-        "place": "Gorse and low grass line the bluffs along this stretch of coast. The view keeps changing as the path alternates between open slopes and hollows.",
-        "walk": "The route climbed gently from the first hollow, then followed a gravel ridge. I paused at the bend where the path turned inland and the sea disappeared from view.",
-        "observations": "Take a moment in the sheltered stretches to listen for birds in the gorse. On the open ridge, wind moving across the grass reveals the shape of the slope."
-      },
-      "ATL-021": {
-        "name": "North Head",
-        "summary": "The morning haze softened the outline of the headland until only the nearest ridge stood clear.",
-        "terrain": "Short grass and loose stone",
-        "place": "An open ridge projects from the coast between two inlets. On clear patches of the morning I could see foam tracing the darker rocks below.",
-        "walk": "I took the rising track from the inland side and returned along the same ridge. Loose stone broke up the grassy surface where the path crossed the crest.",
-        "observations": "Watch for ribbons of mist where the wind pushes damp air over the ridge. The two inlets can look quite different even under the same sky."
-      },
-      "ATL-020": {
-        "name": "The Dune Path",
-        "summary": "Behind the first row of dunes, the sea stayed close enough to hear through the grass.",
-        "terrain": "Sand and firm earth",
-        "place": "The low dunes rise and fall beside the shore, with pockets of firmer ground between them.",
-        "walk": "I kept to the trail behind the dunes and followed it to a shallow saddle. The sandy stretches slowed the pace enough to hear the surf whenever the wind eased.",
-        "observations": "Look for thin lines in the sand where the wind has gathered it around grass stems."
-      }
-    },
     "kindNotes": {
       "headland": "A headland projects into the sea. Its exposed crest can offer views of the coastline in both directions.",
       "tidalPool": "A tidal pool holds seawater after the tide recedes. Rock crevices shelter small marine life.",
       "coastalTrail": "A coastal trail follows the shore or the terrain just inland, where the view can shift with every bend."
-    }
+    },
+    "title": "{{kind}} · {{id}}"
   }
 }

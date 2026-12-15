@@ -4,13 +4,11 @@ import { fetchFieldRecords, type FieldRecord } from "./fieldRecordsApi";
 type RecordsState =
   { status: "loading" | "error" } | { status: "ready"; records: FieldRecord[] };
 
-export function useFieldRecords(enabled = true) {
+export function useFieldRecords() {
   const [state, setState] = useState<RecordsState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (!enabled) return;
-
     const controller = new AbortController();
 
     void fetchFieldRecords(controller.signal).then(
@@ -23,7 +21,7 @@ export function useFieldRecords(enabled = true) {
     );
 
     return () => controller.abort();
-  }, [attempt, enabled]);
+  }, [attempt]);
 
   function retry() {
     setState({ status: "loading" });

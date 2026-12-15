@@ -1,8 +1,4 @@
-export const fieldRecordKinds = [
-  "headland",
-  "tidalPool",
-  "coastalTrail",
-] as const;
+const fieldRecordKinds = ["headland", "tidalPool", "coastalTrail"] as const;
 
 export type FieldRecord = {
   id: string;
@@ -23,6 +19,11 @@ function isFieldRecord(value: unknown): value is FieldRecord {
   const record = value as Record<string, unknown>;
   return (
     typeof record.id === "string" &&
+    record.id.trim() !== "" &&
+    record.id !== "." &&
+    record.id !== ".." &&
+    // React Router decodes literal %2F as a slash. Lone surrogates cannot be URI-encoded.
+    !/%2f|[\p{Cc}\p{Cs}]/iu.test(record.id) &&
     fieldRecordKinds.some((kind) => kind === record.kind) &&
     typeof record.observedOn === "string" &&
     /^\d{4}-\d{2}-\d{2}$/.test(record.observedOn) &&
@@ -42,7 +43,11 @@ export async function fetchFieldRecords(signal: AbortSignal) {
   }
 
   const records: unknown = await response.json();
-  if (!Array.isArray(records) || !records.every(isFieldRecord)) {
+  if (
+    !Array.isArray(records) ||
+    !records.every(isFieldRecord) ||
+    new Set(records.map((record) => record.id)).size !== records.length
+  ) {
     throw new Error("Invalid field records response");
   }
 

@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { recordDate, recordDistance } from "./recordFormatting";
 import RecordsError from "./RecordsError";
 import { useFieldRecords } from "./useFieldRecords";
+import "./field-records.css";
 
 export default function FieldRecords() {
   const { t, i18n } = useTranslation();

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const httpUrl = "http://127.0.0.1:4176";
 
-test("loads records from MSW and supports keyboard navigation in the editorial layout", async ({
+test("loads records from MSW and supports keyboard navigation", async ({
   page,
 }) => {
   const recordsResponse = page.waitForResponse("**/api/field-records.json");
@@ -57,7 +57,7 @@ test.describe("mobile header", () => {
   });
 });
 
-test("loads the static HTTP response and retains the selected language in the survey layout", async ({
+test("loads the static HTTP response and retains the selected language", async ({
   page,
 }) => {
   const recordsResponse = page.waitForResponse("**/api/field-records.json");
@@ -69,16 +69,16 @@ test("loads the static HTTP response and retains the selected language in the su
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveTitle("Field Journal");
 
-  await page.getByRole("combobox", { name: "Language" }).selectOption("pt-BR");
+  await page.getByRole("combobox", { name: /Language/ }).click();
+  await page.getByRole("option", { name: "Português (Brasil)" }).click();
   await expect(page.getByRole("status")).toHaveText("3 registros");
   await expect(page.getByText("Promontório")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await expect(page).toHaveTitle("Caderno de Campo");
 
   await page.reload();
-  await expect(page.getByRole("combobox", { name: "Idioma" })).toHaveValue(
-    "pt-BR",
-  );
+  await expect(page.getByRole("combobox", { name: /Idioma/ })).toHaveText("PT");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await expect(page.getByText("ATL-014")).toBeVisible();
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
@@ -95,7 +95,9 @@ test.describe("browser language selection", () => {
         page,
       }) => {
         await page.goto(httpUrl);
-        await expect(page.getByRole("combobox")).toHaveValue(expectedLanguage);
+        await expect(
+          page.getByRole("combobox", { name: /Idioma|Language/ }),
+        ).toHaveText(expectedLanguage === "pt-BR" ? "PT" : "EN");
         await expect(page.locator("html")).toHaveAttribute(
           "lang",
           expectedLanguage,

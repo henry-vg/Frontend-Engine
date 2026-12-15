@@ -96,15 +96,21 @@ it("allows retrying a failed request", async () => {
   expect(screen.queryByRole("alert")).toBeNull();
 });
 
-it("handles incompatible data as a recoverable error", async () => {
-  server.use(
-    http.get(fieldRecordsUrl.href, () =>
-      HttpResponse.json([{ ...records[0], observedOn: "2026-02-30" }]),
-    ),
-  );
+it.each([
+  ["invalid date", [{ ...records[0], observedOn: "2026-02-30" }]],
+  ["unknown kind", [{ ...records[0], kind: "lake" }]],
+  ["negative distance", [{ ...records[0], distanceKm: -1 }]],
+  ["duplicate IDs", [...records, ...records]],
+  ...["", "  ", ".", "..", "a%2Fb", "%2f", "a\nb", "\ud800"].map(
+    (id) =>
+      [`invalid ID ${JSON.stringify(id)}`, [{ ...records[0], id }]] as const,
+  ),
+] as const)("shows a recoverable error for %s", async (_, response) => {
+  server.use(http.get(fieldRecordsUrl.href, () => HttpResponse.json(response)));
 
   render(<FieldRecords />, { wrapper: MemoryRouter });
 
   expect(await screen.findByRole("alert")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
   expect(screen.queryByRole("list")).toBeNull();
 });

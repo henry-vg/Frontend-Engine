@@ -11,10 +11,10 @@ import { Trans, useTranslation } from "react-i18next";
 import coast from "./assets/coast.webp";
 import FieldRecordPage from "./features/field-records/FieldRecordPage";
 import FieldRecords from "./features/field-records/FieldRecords";
-import { supportedLanguages } from "./i18n";
+import Preferences from "./Preferences";
 
 export default function App() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   const location = useLocation();
   const navigationType = useNavigationType();
@@ -65,31 +65,18 @@ export default function App() {
               <span aria-hidden="true">←</span> {t("records.title")}
             </Link>
           )}
-          <select
-            className="language-select"
-            aria-label={t("language.label")}
-            value={i18n.resolvedLanguage}
-            onChange={(event) =>
-              void i18n.changeLanguage(event.currentTarget.value)
-            }
-          >
-            {supportedLanguages.map((language) => (
-              <option key={language} lang={language} value={language}>
-                {t("language.name", { lng: language })}
-              </option>
-            ))}
-          </select>
+          <Preferences />
         </div>
       </header>
 
       <Routes>
         <Route index element={<HomePage />} />
         <Route path="records/:recordId" element={<FieldRecordPage />} />
-        <Route path="*" element={<FieldRecordPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
       <footer className="site-footer">
-        <span>Frontend-Engine</span>
+        <span>{t("siteTitle")}</span>
         <a href="#top">
           {t("navigation.backToTop")} <span aria-hidden="true">↑</span>
         </a>
@@ -103,6 +90,8 @@ function HomePage() {
 
   return (
     <main tabIndex={-1}>
+      <title>{t("siteTitle")}</title>
+      <meta name="description" content={t("pageDescription")} />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">
@@ -147,6 +136,23 @@ function HomePage() {
         <p>{t("note.body")}</p>
       </article>
       <FieldRecords />
+    </main>
+  );
+}
+
+function NotFoundPage() {
+  const { t } = useTranslation();
+  return (
+    <main className="page-status" tabIndex={-1}>
+      <title>
+        {t("pageTitle", { page: t("notFound.title"), journal: t("siteTitle") })}
+      </title>
+      <meta name="description" content={t("notFound.description")} />
+      <h1>{t("notFound.title")}</h1>
+      <p>{t("notFound.description")}</p>
+      <Link className="back-link" to="/">
+        <span aria-hidden="true">←</span> {t("notFound.back")}
+      </Link>
     </main>
   );
 }
