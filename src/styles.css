@@ -45,7 +45,8 @@
 a:focus-visible,
 .language-select:focus-visible,
 .hero-copy a.Mui-focusVisible,
-.field-note:focus-visible {
+.field-note:focus-visible,
+.field-records:focus-visible {
   outline: 2px solid var(--mui-palette-primary-main);
   outline-offset: 4px;
 }
@@ -68,6 +69,11 @@ a:focus-visible,
 .header-link,
 .site-footer {
   font-size: 0.875rem;
+}
+
+.site-header .records-link {
+  color: var(--mui-palette-primary-main);
+  font-weight: 650;
 }
 
 .header-actions {
@@ -183,6 +189,7 @@ a:focus-visible,
 
 .field-records {
   margin-bottom: 3.5rem;
+  scroll-margin-top: 1.25rem;
 }
 
 .records-heading {
@@ -286,10 +293,29 @@ a:focus-visible,
   }
 }
 
-@media (max-width: 540px) {
-  .site-header .header-link {
+@media (max-width: 680px) {
+  .site-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding-block: 0.5rem;
+  }
+  .site-header .wordmark {
+    align-self: flex-start;
+  }
+  .header-actions {
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .site-header .records-link {
+    gap: 0.4rem;
+  }
+  .site-header .note-link {
     display: none;
   }
+}
+
+@media (max-width: 540px) {
   .record-row {
     grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   }

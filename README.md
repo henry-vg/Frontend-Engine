@@ -47,6 +47,10 @@ VITE_VISUAL_IDENTITY=survey npm run dev
 
 Depois de instalar o Chromium conforme o comando acima, execute `npm run test:e2e`. O Playwright abre um Vite com MSW e um preview do build Survey com a resposta HTTP estática. O workflow do GitHub Actions roda as mesmas verificações em um runner Ubuntu. A execução remota depende da publicação do repositório.
 
+## Revisão visual com o Codex
+
+Em uma sessão nova aberta na raiz, use `$review-interface` para revisar uma interface renderizada. Informe a tela ou o fluxo e o que deseja verificar. A skill reúne o procedimento de captura, inspeção e revalidação em [SKILL.md](.agents/skills/review-interface/SKILL.md).
+
 ## Como usar o template
 
 Após a publicação do template, use **Use this template** no GitHub e abra o novo repositório no Codex. Na primeira adaptação, dê à aplicação seu nome e identidade, atualize este README e ajuste o `AGENTS.md` ao que o Codex precisa saber sobre o produto. Remova `IMPLEMENTATION_PLAN.md` da cópia, pois ele acompanha a construção do Frontend-Engine. A opção de template cria um repositório com histórico próprio. [Documentação do GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)

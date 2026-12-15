@@ -21,8 +21,40 @@ test("loads records from MSW and supports keyboard navigation in the editorial l
   ).toBeFocused();
   await expect(page).toHaveURL(/#note$/);
 
+  await page
+    .getByRole("banner")
+    .getByRole("link", { name: "Coastal records" })
+    .focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("region", { name: "Coastal records" }),
+  ).toBeFocused();
+  await expect(page).toHaveURL(/#records$/);
+
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
+});
+
+test.describe("mobile header", () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    locale: "pt-BR",
+  });
+
+  test("opens the coastal records from the header", async ({ page }) => {
+    await page.goto("/");
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "Registros da costa" })
+      .tap();
+
+    const records = page.getByRole("region", { name: "Registros da costa" });
+    await expect(page).toHaveURL(/#records$/);
+    await expect(records).toBeFocused();
+    await expect(records.getByRole("heading")).toBeInViewport();
+  });
 });
 
 test("loads the static HTTP response and retains the selected language in the survey layout", async ({

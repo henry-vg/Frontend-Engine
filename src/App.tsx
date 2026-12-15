@@ -15,8 +15,11 @@ export default function App() {
           {t("siteTitle")}
         </a>
         <div className="header-actions">
-          <a className="header-link" href="#note">
+          <a className="header-link note-link" href="#note">
             {t("navigation.note")} <span aria-hidden="true">↓</span>
+          </a>
+          <a className="header-link records-link" href="#records">
+            {t("records.title")} <span aria-hidden="true">↓</span>
           </a>
           <select
             className="language-select"

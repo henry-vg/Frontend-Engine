@@ -1,10 +1,9 @@
 # Frontend-Engine
 
-- Siga as convenções de [ARCHITECTURE.md](ARCHITECTURE.md) e os comandos de [README.md](README.md).
-- Use Node 24 LTS e npm. Atualize o `package-lock.json` quando alterar dependências.
-- Mantenha a aplicação React convencional. Organize o código perto da funcionalidade que o usa e introduza abstrações quando houver uma necessidade concreta.
+- Consulte o [README](README.md) para executar o projeto e a [arquitetura](ARCHITECTURE.md) para entender as convenções e suas motivações.
+- Mantenha a aplicação React convencional e independente do Codex para executar, testar e compilar. Organize o código perto da funcionalidade que o usa. Prefira os mecanismos nativos das bibliotecas e acrescente abstrações ou dependências quando houver uma necessidade concreta.
+- Entenda a intenção do produto e a identidade existente antes de editar a interface. Reutilize o tema, os componentes e os padrões locais. Preserve a navegação, o foco e a operação por teclado ao refinar a aparência ou o comportamento.
 - Use inglês em arquivos, diretórios, identificadores, comentários de código, chaves de tradução, nomes e descrições de testes e nomes de skills. A documentação pode permanecer em português.
-- Coloque todo texto de interface, inclusive metadados e nomes acessíveis, nos recursos em `src/locales/`. Use i18next e react-i18next diretamente, com interpolação e pluralização nativas quando necessárias e `Intl` com o locale ativo para formatos regionais.
-- Use o tema e a composição do MUI para expressar a identidade do produto. Preserve os comportamentos nativos de navegação e teclado.
-- Ao mudar código, execute `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test` e `npm run build`. Execute `npm run test:e2e` para verificar os fluxos em Chromium. Mantenha testes de feature próximos ao código e specs E2E em `tests/e2e/`.
-- Quando mudar a interface, inspecione o resultado renderizado em desktop e mobile nos dois idiomas.
+- Coloque todo texto traduzível da interface, inclusive metadados e nomes acessíveis, nos recursos de tradução. Use i18next e react-i18next diretamente e aplique `Intl` com o locale ativo aos formatos regionais.
+- Mantenha testes unitários, de componentes, hooks e integrações específicas próximos ao código. Use `tests/e2e/` para fluxos de navegador e `tests/integration/` quando houver integrações transversais. Teste comportamentos observáveis com suítes independentes.
+- Faça verificações proporcionais ao impacto. Para mudanças só em documentação, confira conteúdo, links e formatação. Para mudanças de código, rode typecheck, lint, formatação e os testes pertinentes, verifique o build quando a entrega da aplicação for afetada e execute E2E para fluxos alterados. Em mudanças visuais, use `review-interface` e inspecione a interface renderizada em desktop, mobile e nos idiomas pertinentes.

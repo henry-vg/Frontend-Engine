@@ -39,7 +39,12 @@ export default function FieldRecords() {
   const count = state.status === "ready" ? state.records.length : 0;
 
   return (
-    <section className="field-records" aria-labelledby="records-title">
+    <section
+      className="field-records"
+      id="records"
+      aria-labelledby="records-title"
+      tabIndex={-1}
+    >
       <div className="records-heading">
         <h2 id="records-title">{t("records.title")}</h2>
         <p className="records-status" role="status">
