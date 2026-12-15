@@ -45,7 +45,7 @@ VITE_VISUAL_IDENTITY=survey npm run dev
 
 `VITE_API_BASE_URL` permite fornecer outra base HTTP que sirva `field-records.json` com o mesmo contrato. Use `VITE_VISUAL_IDENTITY=survey npm run build` para gerar o build com a identidade alternativa.
 
-Depois de instalar o Chromium conforme o comando acima, execute `npm run test:e2e`. O Playwright abre um Vite com MSW e um preview do build Survey com a resposta HTTP estática. O workflow do GitHub Actions roda as mesmas verificações em um runner Ubuntu. A execução remota depende da publicação do repositório.
+Depois de instalar o Chromium conforme o comando acima, execute `npm run test:e2e`. O Playwright abre um Vite com MSW e um preview do build Survey com a resposta HTTP estática. No Linux, se faltarem bibliotecas do sistema para executar o Chromium, use `npx playwright install chromium --with-deps --only-shell`, como no [workflow do GitHub Actions](.github/workflows/ci.yml).
 
 Cada registro tem um link próprio, como [`/records/ATL-014`](http://localhost:5173/records/ATL-014) na configuração padrão. Ao hospedar o build, sirva o `index.html` para URLs de detalhes e preserve o acesso aos arquivos estáticos e à API.
 
@@ -55,7 +55,12 @@ Em uma sessão nova aberta na raiz, use `$review-interface` para revisar uma int
 
 ## Como usar o template
 
-Após a publicação do template, use **Use this template** no GitHub e abra o novo repositório no Codex. Na primeira adaptação, dê à aplicação seu nome e identidade, atualize este README e ajuste o `AGENTS.md` ao que o Codex precisa saber sobre o produto. Remova `IMPLEMENTATION_PLAN.md` da cópia, pois ele acompanha a construção do Frontend-Engine. A opção de template cria um repositório com histórico próprio. [Documentação do GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
+Após a publicação do template, escolha **Use this template → Create a new repository** no GitHub. Clone a cópia e abra sua raiz em uma nova sessão do Codex. O novo repositório tem histórico próprio. [Documentação do GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
+
+- Defina o nome no `package.json` e atualize o lockfile. Troque os textos e metadados em `src/locales/`, a imagem em `src/assets/`, o rodapé em `src/App.tsx` e a cor em `index.html`. A identidade visual parte de `src/theme.ts` e `src/styles.css`.
+- Substitua a página inicial e as rotas de demonstração em `src/App.tsx`, a funcionalidade em `src/features/field-records/` e seus dados em `public/api/field-records.json` e `src/mocks/handlers.ts`. Se o produto usar um único tema ou dispensar mocks, ajuste `src/main.tsx`, `src/surveyTheme.ts` e `vite.config.ts` conforme o caso.
+- Substitua os testes demonstrativos pelos fluxos do produto. Ajuste os servidores em `playwright.config.ts` se o CI da aplicação passar a exercitar outros modos.
+- Atualize o README, a arquitetura e o `AGENTS.md` para refletir o propósito e as convenções do produto. Remova `IMPLEMENTATION_PLAN.md` da cópia, pois ele acompanha a construção deste template.
 
 Em um frontend existente, adote somente as instruções ou skills que ajudem na tarefa, seguindo a arquitetura e as ferramentas daquele projeto.
 

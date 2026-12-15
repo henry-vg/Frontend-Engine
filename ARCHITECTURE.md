@@ -24,7 +24,7 @@ A configuração inicial usa TypeScript 6.0 porque o typescript-eslint instalado
 
 Use inglês em nomes de arquivos, diretórios, identificadores, comentários de código, chaves de tradução, testes e skills. Os documentos canônicos podem ser escritos em português.
 
-Comece com poucos arquivos em `src/`. `main.tsx` inicializa o React, `App.tsx` reúne providers e rotas, e `theme.ts` é um ponto de partida para o tema. Use `pages/` para entradas de rota, `features/` quando uma capacidade do produto ganhar corpo e `components/` para peças compartilhadas entre áreas. Mantenha componentes, hooks, tipos e operações de API específicos próximos à feature que os usa. Crie os diretórios à medida que houver conteúdo.
+Comece com poucos arquivos em `src/`. `main.tsx` inicializa o React e os providers, `App.tsx` reúne a estrutura compartilhada e as rotas, e `theme.ts` é um ponto de partida para o tema. Use `pages/` para entradas de rota, `features/` quando uma capacidade do produto ganhar corpo e `components/` para peças compartilhadas entre áreas. Mantenha componentes, hooks, tipos e operações de API específicos próximos à feature que os usa. Crie os diretórios à medida que houver conteúdo.
 
 - Mantenha testes unitários, de componentes, de hooks e de integração de uma feature junto ao código correspondente, com sufixo `.test.ts` ou `.test.tsx`.
 - Coloque E2E em `tests/e2e/`, com sufixo `.spec.ts`, e configure o Playwright Test para descobrir somente essa suíte.
@@ -50,6 +50,6 @@ Use interpolação e pluralização do i18next quando o texto depender de valore
 
 ## Conhecimento e trabalho com o Codex
 
-- O `AGENTS.md` da raiz reúne comandos e instruções que valem em toda sessão. Cada aplicação acrescenta contexto próprio, como restrições do produto e links para tema, contratos e decisões. Valores que o código já expressa ficam no código. [Instruções de projeto do Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- O `AGENTS.md` da raiz reúne instruções que valem em toda sessão e aponta para o README, onde ficam os comandos. Cada aplicação acrescenta contexto próprio, como restrições do produto e links para tema, contratos e decisões. Valores que o código já expressa ficam no código. [Instruções de projeto do Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 - As skills em `.agents/skills/<name>/SKILL.md` descrevem procedimentos reutilizáveis. `review-interface` registra como avaliar a interface renderizada, refinar o que for necessário e verificar o resultado com evidências visuais. As skills seguem o formato Agent Skills e pertencem ao trabalho de desenvolvimento. [Skills do Codex](https://learn.chatgpt.com/docs/build-skills)
 - Use o procedimento mais curto que permita entender, implementar e verificar a mudança. Recorra a planejamento ou protótipo quando houver uma decisão relevante em aberto. Em projetos existentes, leia o código, as verificações e as convenções locais antes de transferir qualquer prática da base.
