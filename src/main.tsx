@@ -2,6 +2,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
 import App from "./App";
 import { i18n, i18nReady } from "./i18n";
 import { surveyTheme } from "./surveyTheme";
@@ -33,7 +34,9 @@ async function renderApp() {
     <StrictMode>
       <ThemeProvider theme={activeTheme}>
         <CssBaseline />
-        <App />
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
       </ThemeProvider>
     </StrictMode>,
   );

@@ -1,45 +1,32 @@
-import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { fetchFieldRecords, type FieldRecord } from "./fieldRecordsApi";
-
-type RecordsState =
-  { status: "loading" | "error" } | { status: "ready"; records: FieldRecord[] };
+import { Link } from "react-router";
+import { recordDate, recordDistance } from "./recordFormatting";
+import RecordsError from "./RecordsError";
+import { useFieldRecords } from "./useFieldRecords";
 
 export default function FieldRecords() {
   const { t, i18n } = useTranslation();
-  const [state, setState] = useState<RecordsState>({ status: "loading" });
-  const [attempt, setAttempt] = useState(0);
+  const { state, retry } = useFieldRecords();
+  const section = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    void fetchFieldRecords(controller.signal).then(
-      (records) => {
-        if (!controller.signal.aborted) setState({ status: "ready", records });
-      },
-      () => {
-        if (!controller.signal.aborted) setState({ status: "error" });
-      },
-    );
-
-    return () => controller.abort();
-  }, [attempt]);
-
-  const locale = i18n.resolvedLanguage;
-  const date = new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
-    timeZone: "UTC",
-  });
-  const distance = new Intl.NumberFormat(locale, {
-    style: "unit",
-    unit: "kilometer",
-  });
+  useLayoutEffect(() => {
+    // The loading state can be too short to scroll the section into place.
+    if (
+      state.status !== "loading" &&
+      document.activeElement === section.current
+    ) {
+      section.current?.scrollIntoView();
+    }
+  }, [state.status]);
+  const date = recordDate(i18n.resolvedLanguage, "medium");
+  const distance = recordDistance(i18n.resolvedLanguage);
   const count = state.status === "ready" ? state.records.length : 0;
 
   return (
     <section
+      ref={section}
       className="field-records"
       id="records"
       aria-labelledby="records-title"
@@ -54,20 +41,7 @@ export default function FieldRecords() {
         </p>
       </div>
 
-      {state.status === "error" && (
-        <Paper variant="outlined" className="records-feedback">
-          <p role="alert">{t("records.error")}</p>
-          <Button
-            variant="outlined"
-            onClick={() => {
-              setState({ status: "loading" });
-              setAttempt((previous) => previous + 1);
-            }}
-          >
-            {t("records.retry")}
-          </Button>
-        </Paper>
-      )}
+      {state.status === "error" && <RecordsError retry={retry} />}
 
       {state.status === "ready" && count > 0 && (
         <Paper
@@ -78,16 +52,24 @@ export default function FieldRecords() {
         >
           {state.records.map((record) => (
             <li className="record-row" key={record.id}>
-              <span className="record-id">{record.id}</span>
-              <span className="record-kind">
-                {t(`records.kind.${record.kind}`)}
-              </span>
-              <time dateTime={record.observedOn}>
-                {date.format(new Date(record.observedOn))}
-              </time>
-              <span className="record-distance">
-                {distance.format(record.distanceKm)}
-              </span>
+              <Link
+                className="record-link"
+                to={`/records/${encodeURIComponent(record.id)}`}
+              >
+                <span className="record-id">{record.id}</span>
+                <span className="record-kind">
+                  {t(`records.kind.${record.kind}`)}
+                </span>
+                <time dateTime={record.observedOn}>
+                  {date.format(new Date(record.observedOn))}
+                </time>
+                <span className="record-distance">
+                  {distance.format(record.distanceKm)}
+                  <span className="record-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+              </Link>
             </li>
           ))}
         </Paper>

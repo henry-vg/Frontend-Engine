@@ -37,5 +37,67 @@
   "note": {
     "title": "Antes que a maré suba",
     "body": "Do alto da falésia, o caminho parece contínuo. Perto da água, há trechos que só aparecem na maré baixa. Vale parar para observar a água antes de decidir por onde seguir."
+  },
+  "recordDetail": {
+    "back": "Voltar aos registros da costa",
+    "title": "{{record}} · {{journal}}",
+    "untitled": "{{kind}} · {{id}}",
+    "notFound": "Registro não encontrado",
+    "notFoundDescription": "Esta entrada não foi encontrada nos registros da costa.",
+    "date": "Data da observação",
+    "distance": "Distância percorrida",
+    "terrain": "Terreno",
+    "place": "O lugar",
+    "walk": "A caminhada",
+    "observations": "O que observar",
+    "photoCaption": "Falésias do Atlântico · Uma vista da costa",
+    "relatedNotes": "Sobre esse tipo de local",
+    "entries": {
+      "ATL-014": {
+        "name": "Ponta das Falésias",
+        "summary": "No alto da ponta, o capim se inclina para terra firme e o Atlântico se abre de uma só vez.",
+        "terrain": "Capim e rocha exposta",
+        "place": "A ponta fica onde a linha de falésias cobertas de capim dá lugar a uma saliência de pedra. Do alto, a costa recua em camadas, com cada promontório um pouco mais claro que o anterior.",
+        "walk": "Segui pelo caminho mais alto, entre o capim, antes de virar para o interior. O chão ficou irregular perto das pedras, e o vento amansou assim que a trilha desceu atrás da crista.",
+        "observations": "Do alto, dá para ver como a ondulação quebra ao pé das falésias. Touceiras baixas e líquens ocupam as fendas mais abrigadas da rocha."
+      },
+      "ATL-013": {
+        "name": "Piscinas de Ardósia",
+        "summary": "Quando a maré baixou, uma faixa de rocha escura guardou uma paisagem em miniatura.",
+        "terrain": "Rocha molhada e seixos",
+        "place": "Uma plataforma baixa de rocha abriga uma sequência de piscinas rasas. Molhada, a pedra fica quase preta e realça o verde das algas.",
+        "walk": "Cruzei a faixa de seixos mais alta até onde começava a plataforma. O percurso curto deixou tempo para parar à beira das piscinas e ver o que a maré havia deixado para trás.",
+        "observations": "Uma ondulação na superfície pode denunciar um camarão escondido entre as algas. Espere os olhos se acostumarem antes de procurar nos pontos mais fundos."
+      },
+      "ATL-012": {
+        "name": "Trilha dos Tojos",
+        "summary": "Um caminho estreito entre os tojos liga baixadas abrigadas a longas vistas para o mar.",
+        "terrain": "Terra batida e cascalho",
+        "place": "Tojos e capim baixo cobrem as encostas deste trecho da costa. A vista muda à medida que a trilha alterna entre áreas abertas e baixadas.",
+        "walk": "A trilha subiu de leve a partir da primeira baixada e acompanhou uma crista de cascalho. Parei na curva em que o caminho virou para o interior e o mar sumiu de vista.",
+        "observations": "Nos trechos abrigados, vale parar para escutar os pássaros entre os tojos. Na crista aberta, o movimento do capim revela o contorno da encosta."
+      },
+      "ATL-021": {
+        "name": "Ponta Norte",
+        "summary": "A névoa da manhã apagou aos poucos os contornos da ponta, deixando nítida só a crista mais próxima.",
+        "terrain": "Capim baixo e pedras soltas",
+        "place": "Uma crista aberta avança entre duas enseadas. Nas brechas da névoa, vi a espuma desenhar uma linha sobre as rochas mais escuras.",
+        "walk": "Subi pela trilha do lado de terra firme e voltei pela mesma crista. No topo, as pedras soltas interrompiam o piso de capim.",
+        "observations": "Observe as faixas de neblina quando o vento empurra o ar úmido sobre a crista. Sob o mesmo céu, as duas enseadas podem parecer bem diferentes."
+      },
+      "ATL-020": {
+        "name": "Caminho das Dunas",
+        "summary": "Atrás da primeira linha de dunas, o mar ainda se ouvia entre as touceiras.",
+        "terrain": "Areia e terra firme",
+        "place": "Dunas baixas sobem e descem junto à orla, com trechos de chão mais firme entre elas.",
+        "walk": "Acompanhei a trilha por trás das dunas até uma passagem mais baixa. A areia desacelerou o passo, e o som da arrebentação aparecia sempre que o vento dava trégua.",
+        "observations": "Procure as linhas finas de areia acumulada pelo vento ao redor dos talos de capim."
+      }
+    },
+    "kindNotes": {
+      "headland": "Um promontório avança sobre o mar. Do alto da crista exposta, é possível avistar a costa nas duas direções.",
+      "tidalPool": "Uma piscina de maré retém água salgada quando a maré baixa. As fendas das rochas abrigam pequenos animais marinhos.",
+      "coastalTrail": "Uma trilha costeira acompanha a orla ou o terreno logo atrás dela, onde a paisagem pode mudar a cada curva."
+    }
   }
 }

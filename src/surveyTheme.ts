@@ -99,7 +99,14 @@ export const surveyTheme = createTheme({
           fontFamily: mono,
           fontSize: "0.875rem",
         },
-        "body .record-row": { padding: theme.spacing(2, 3) },
+        "body .record-link": { padding: theme.spacing(2, 3) },
+        "body .record-page": {
+          "--record-heading-font": theme.typography.fontFamily,
+          "--record-heading-weight": 800,
+          "--record-heading-size": "clamp(2.5rem, 6.3vw, 5.4rem)",
+          "--record-image-filter": "grayscale(100%) contrast(1.05)",
+        },
+        "body .record-facts, body .record-back": { fontFamily: mono },
         "body .record-id": { color: theme.palette.primary.main },
         [theme.breakpoints.down("md")]: {
           "body .site-shell": { paddingInline: 0, border: 0 },

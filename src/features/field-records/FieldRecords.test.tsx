@@ -6,6 +6,7 @@ import {
   screen,
 } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
+import { MemoryRouter } from "react-router";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it } from "vitest";
 import { i18n, i18nReady } from "../../i18n";
@@ -48,7 +49,7 @@ it("shows loading and formats the same record in the selected language", async (
     }),
   );
 
-  render(<FieldRecords />);
+  render(<FieldRecords />, { wrapper: MemoryRouter });
   expect(screen.getByRole("status").textContent).toBe("Loading records…");
   sendResponse();
 
@@ -69,7 +70,7 @@ it("shows loading and formats the same record in the selected language", async (
 it("explains an empty response", async () => {
   server.use(http.get(fieldRecordsUrl.href, () => HttpResponse.json([])));
 
-  render(<FieldRecords />);
+  render(<FieldRecords />, { wrapper: MemoryRouter });
 
   expect(await screen.findByText("No coastal records yet.")).toBeTruthy();
   expect(screen.queryByRole("list")).toBeNull();
@@ -83,7 +84,7 @@ it("allows retrying a failed request", async () => {
     ),
   );
 
-  render(<FieldRecords />);
+  render(<FieldRecords />, { wrapper: MemoryRouter });
   expect((await screen.findByRole("alert")).textContent).toBe(
     "The records could not be loaded.",
   );
@@ -102,7 +103,7 @@ it("handles incompatible data as a recoverable error", async () => {
     ),
   );
 
-  render(<FieldRecords />);
+  render(<FieldRecords />, { wrapper: MemoryRouter });
 
   expect(await screen.findByRole("alert")).toBeTruthy();
   expect(screen.queryByRole("list")).toBeNull();

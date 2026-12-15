@@ -14,12 +14,16 @@ const fallbackLanguage = "en";
 
 export { i18next as i18n };
 
-i18next.on("languageChanged", () => {
-  document.documentElement.lang = i18next.resolvedLanguage ?? fallbackLanguage;
-  document.title = i18next.t("siteTitle");
+export function setPageMetadata(title: string, description: string) {
+  document.title = title;
   document
     .querySelector('meta[name="description"]')
-    ?.setAttribute("content", i18next.t("pageDescription"));
+    ?.setAttribute("content", description);
+}
+
+i18next.on("languageChanged", () => {
+  document.documentElement.lang = i18next.resolvedLanguage ?? fallbackLanguage;
+  setPageMetadata(i18next.t("siteTitle"), i18next.t("pageDescription"));
 });
 
 export const i18nReady = i18next

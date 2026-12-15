@@ -47,6 +47,8 @@ VITE_VISUAL_IDENTITY=survey npm run dev
 
 Depois de instalar o Chromium conforme o comando acima, execute `npm run test:e2e`. O Playwright abre um Vite com MSW e um preview do build Survey com a resposta HTTP estática. O workflow do GitHub Actions roda as mesmas verificações em um runner Ubuntu. A execução remota depende da publicação do repositório.
 
+Cada registro tem um link próprio, como [`/records/ATL-014`](http://localhost:5173/records/ATL-014) na configuração padrão. Ao hospedar o build, sirva o `index.html` para URLs de detalhes e preserve o acesso aos arquivos estáticos e à API.
+
 ## Revisão visual com o Codex
 
 Em uma sessão nova aberta na raiz, use `$review-interface` para revisar uma interface renderizada. Informe a tela ou o fluxo e o que deseja verificar. A skill reúne o procedimento de captura, inspeção e revalidação em [SKILL.md](.agents/skills/review-interface/SKILL.md).
