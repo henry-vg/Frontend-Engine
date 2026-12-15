@@ -1,0 +1,44 @@
+# Frontend-Engine
+
+Frontend-Engine é um template de aplicação React para criar e manter frontends com o Codex. Seu objetivo é reduzir o esforço de explicar convenções, localizar código e verificar mudanças, preservando a qualidade visual, funcional e técnica de cada aplicação.
+
+A base usa React, TypeScript, Material UI e Vite. Cada projeto criado a partir dela tem seu próprio código, tema, dependências e ciclo de manutenção. Um desenvolvedor pode executar, testar e modificar a aplicação com as ferramentas usuais de frontend. O Codex participa do desenvolvimento e da revisão.
+
+## Desenvolvimento local
+
+Use Node 24 LTS e o npm que vem com ele. A página de referência, **Field Journal** em inglês e **Caderno de Campo** em português, mostra como aplicar um tema próprio à base React e MUI. O seletor no cabeçalho troca o idioma imediatamente e guarda a preferência no navegador.
+
+```sh
+npm ci
+npm run dev
+```
+
+Abra <http://localhost:5173> ou use o endereço exibido pelo Vite se a porta estiver ocupada.
+
+| Comando                | Uso                                                    |
+| ---------------------- | ------------------------------------------------------ |
+| `npm run typecheck`    | Verifica os tipos do código e da configuração do Vite. |
+| `npm run lint`         | Executa o ESLint.                                      |
+| `npm run format:check` | Confere a formatação.                                  |
+| `npm run format`       | Aplica a formatação com Prettier.                      |
+| `npm run build`        | Gera a aplicação em `dist/`.                           |
+| `npm run preview`      | Serve localmente o último build produzido.             |
+
+Para repetir uma captura local, instale o Chromium headless do Playwright e execute o comando de captura com o Vite rodando. O diretório `artifacts/` é reservado a resultados locais e fica fora do Git.
+
+```sh
+PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install chromium --only-shell
+mkdir -p artifacts/visual
+npx playwright screenshot --viewport-size="390,844" --full-page http://localhost:5173 artifacts/visual/mobile.png
+```
+
+## Como usar o template
+
+Após a publicação do template, use **Use this template** no GitHub e abra o novo repositório no Codex. Na primeira adaptação, dê à aplicação seu nome e identidade, atualize este README e ajuste o `AGENTS.md` ao que o Codex precisa saber sobre o produto. Remova `IMPLEMENTATION_PLAN.md` da cópia, pois ele acompanha a construção do Frontend-Engine. A opção de template cria um repositório com histórico próprio. [Documentação do GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
+
+Em um frontend existente, adote somente as instruções ou skills que ajudem na tarefa, seguindo a arquitetura e as ferramentas daquele projeto.
+
+## Documentação
+
+- [Arquitetura](ARCHITECTURE.md) descreve as escolhas técnicas e as convenções da base.
+- [Plano de implementação](IMPLEMENTATION_PLAN.md) acompanha as cinco etapas de desenvolvimento do Frontend-Engine.

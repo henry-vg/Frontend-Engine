@@ -1,0 +1,24 @@
+{
+  "siteTitle": "Caderno de Campo",
+  "pageDescription": "Uma nota de campo entre terra e mar.",
+  "language": {
+    "label": "Idioma",
+    "name": "Português"
+  },
+  "navigation": {
+    "note": "A nota",
+    "backToTop": "Voltar ao topo"
+  },
+  "hero": {
+    "region": "Litoral atlântico",
+    "title": "Entre terra <lineBreak/>e <emphasis>mar.</emphasis>",
+    "intro": "Uma caminhada pela costa, onde o vento muda de direção e a maré redesenha o caminho.",
+    "readNote": "Ler a nota",
+    "imageAlt": "Falésias verdes sobre o Atlântico, com promontórios encobertos pela névoa.",
+    "caption": "O encontro das falésias com o Atlântico."
+  },
+  "note": {
+    "title": "Antes que a maré suba",
+    "body": "Do alto da falésia, o caminho parece contínuo. Perto da água, há trechos que só aparecem na maré baixa. Vale parar para observar a água antes de decidir por onde seguir."
+  }
+}

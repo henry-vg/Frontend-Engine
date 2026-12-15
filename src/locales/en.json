@@ -1,0 +1,24 @@
+{
+  "siteTitle": "Field Journal",
+  "pageDescription": "A field note between land and sea.",
+  "language": {
+    "label": "Language",
+    "name": "English"
+  },
+  "navigation": {
+    "note": "The note",
+    "backToTop": "Back to top"
+  },
+  "hero": {
+    "region": "Atlantic coast",
+    "title": "Between land <lineBreak/>and <emphasis>sea.</emphasis>",
+    "intro": "A walk along the coast, where the wind shifts and the tide redraws the path.",
+    "readNote": "Read the note",
+    "imageAlt": "Green cliffs above the Atlantic, with headlands fading into the mist.",
+    "caption": "Where the cliffs meet the Atlantic."
+  },
+  "note": {
+    "title": "Before the tide comes in",
+    "body": "From the cliff top, the path looks unbroken. Closer to the water, some stretches only appear at low tide. It’s worth pausing to watch the water before choosing where to go."
+  }
+}
