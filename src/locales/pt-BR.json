@@ -17,6 +17,23 @@
     "imageAlt": "Falésias verdes sobre o Atlântico, com promontórios encobertos pela névoa.",
     "caption": "O encontro das falésias com o Atlântico."
   },
+  "startup": {
+    "mockError": "Não foi possível iniciar a simulação. Recarregue a página para tentar novamente."
+  },
+  "records": {
+    "title": "Registros da costa",
+    "loading": "Carregando registros…",
+    "empty": "Ainda não há registros da costa.",
+    "error": "Não foi possível carregar os registros.",
+    "retry": "Tentar novamente",
+    "count_one": "{{count, number}} registro",
+    "count_other": "{{count, number}} registros",
+    "kind": {
+      "headland": "Promontório",
+      "tidalPool": "Piscina de maré",
+      "coastalTrail": "Trilha costeira"
+    }
+  },
   "note": {
     "title": "Antes que a maré suba",
     "body": "Do alto da falésia, o caminho parece contínuo. Perto da água, há trechos que só aparecem na maré baixa. Vale parar para observar a água antes de decidir por onde seguir."

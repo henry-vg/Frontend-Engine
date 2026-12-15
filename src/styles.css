@@ -118,7 +118,8 @@ a:focus-visible,
 }
 
 .hero h1,
-.field-note h2 {
+.field-note h2,
+.field-records h2 {
   margin: 0;
   font-family: var(--editorial-serif);
   font-weight: 400;
@@ -180,6 +181,75 @@ a:focus-visible,
   line-height: 1.7;
 }
 
+.field-records {
+  margin-bottom: 3.5rem;
+}
+
+.records-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.field-records h2 {
+  font-size: clamp(1.9rem, 3.3vw, 3rem);
+  line-height: 1.12;
+}
+
+.records-status {
+  margin: 0;
+  color: var(--mui-palette-text-secondary);
+}
+
+.records-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-row {
+  display: grid;
+  grid-template-columns: minmax(6ch, 1fr) minmax(0, 3fr) minmax(0, 2fr) auto;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+  padding: 1rem 1.35rem;
+}
+
+.record-row + .record-row {
+  border-top: 1px solid var(--mui-palette-divider);
+}
+
+.record-id,
+.record-row time,
+.record-distance {
+  color: var(--mui-palette-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.record-id {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.record-kind {
+  font-weight: 650;
+}
+
+.record-distance {
+  justify-self: end;
+}
+
+.records-feedback {
+  padding: 1.25rem;
+}
+
+.records-feedback p {
+  margin: 0 0 0.75rem;
+}
+
 @media (max-width: 900px) {
   .site-shell {
     width: calc(100% - 3rem);
@@ -219,5 +289,12 @@ a:focus-visible,
 @media (max-width: 540px) {
   .site-header .header-link {
     display: none;
+  }
+  .record-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  }
+  .record-kind,
+  .record-row time {
+    grid-column: span 2;
   }
 }

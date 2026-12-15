@@ -6,7 +6,7 @@ A base usa React, TypeScript, Material UI e Vite. Cada projeto criado a partir d
 
 ## Desenvolvimento local
 
-Use Node 24 LTS e o npm que vem com ele. A página de referência, **Field Journal** em inglês e **Caderno de Campo** em português, mostra como aplicar um tema próprio à base React e MUI. O seletor no cabeçalho troca o idioma imediatamente e guarda a preferência no navegador.
+Use Node 24 LTS (24.15 ou superior na linha 24) e o npm que vem com ele. A página de referência, **Field Journal** em inglês e **Caderno de Campo** em português, mostra como aplicar um tema próprio à base React e MUI. O seletor no cabeçalho troca o idioma imediatamente e guarda a preferência no navegador.
 
 ```sh
 npm ci
@@ -21,6 +21,8 @@ Abra <http://localhost:5173> ou use o endereço exibido pelo Vite se a porta est
 | `npm run lint`         | Executa o ESLint.                                      |
 | `npm run format:check` | Confere a formatação.                                  |
 | `npm run format`       | Aplica a formatação com Prettier.                      |
+| `npm test`             | Executa a suíte Vitest.                                |
+| `npm run test:e2e`     | Executa os fluxos em Chromium e a análise com axe.     |
 | `npm run build`        | Gera a aplicação em `dist/`.                           |
 | `npm run preview`      | Serve localmente o último build produzido.             |
 
@@ -31,6 +33,19 @@ PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install chromium --only-shell
 mkdir -p artifacts/visual
 npx playwright screenshot --viewport-size="390,844" --full-page http://localhost:5173 artifacts/visual/mobile.png
 ```
+
+## Registros e identidade visual
+
+`npm run dev` usa a identidade editorial e carrega os registros por HTTP a partir de `public/api/field-records.json`. A fixture demonstra o contrato da listagem. Para comparar, pare o servidor e execute uma das variantes abaixo. As duas configurações podem ser combinadas.
+
+```sh
+VITE_API_MODE=mock npm run dev
+VITE_VISUAL_IDENTITY=survey npm run dev
+```
+
+`VITE_API_BASE_URL` permite fornecer outra base HTTP que sirva `field-records.json` com o mesmo contrato. Use `VITE_VISUAL_IDENTITY=survey npm run build` para gerar o build com a identidade alternativa.
+
+Depois de instalar o Chromium conforme o comando acima, execute `npm run test:e2e`. O Playwright abre um Vite com MSW e um preview do build Survey com a resposta HTTP estática. O workflow do GitHub Actions roda as mesmas verificações em um runner Ubuntu. A execução remota depende da publicação do repositório.
 
 ## Como usar o template
 

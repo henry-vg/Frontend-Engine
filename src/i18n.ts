@@ -12,6 +12,8 @@ const resources = {
 export const supportedLanguages = Object.keys(resources);
 const fallbackLanguage = "en";
 
+export { i18next as i18n };
+
 i18next.on("languageChanged", () => {
   document.documentElement.lang = i18next.resolvedLanguage ?? fallbackLanguage;
   document.title = i18next.t("siteTitle");

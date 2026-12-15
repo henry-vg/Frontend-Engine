@@ -16,6 +16,8 @@ Exercitar um fluxo pequeno com dados e duas identidades visuais distintas. Intro
 
 **Aceite.** A interface assume as duas identidades sem reescrever a lógica do fluxo. A mudança entre mock e HTTP compatível acontece por configuração. Os testes cobrem os estados relevantes e o E2E verifica o fluxo principal. Verificar teclado, foco e acessibilidade. Se ainda não houver uma API autorizada, uma resposta estática servida via HTTP pode demonstrar o caminho de rede. A validação do contrato real fica para quando houver acesso à API.
 
+O fluxo de referência é a listagem de registros da costa. O Playwright exercita o modo editorial com MSW e o build Survey com o JSON estático via HTTP. O workflow remoto pode ser validado após a publicação.
+
 ## 3. Instruções e skills
 
 Consolidar o `AGENTS.md` a partir do uso da aplicação e registrar na skill `review-interface` o fluxo comprovado na Etapa 1. Usar uma sessão nova para verificar se as instruções de projeto são carregadas e se a skill é encontrada quando pertinente.

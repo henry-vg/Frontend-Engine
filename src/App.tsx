@@ -1,6 +1,7 @@
 import Button from "@mui/material/Button";
 import { Trans, useTranslation } from "react-i18next";
 import coast from "./assets/coast.webp";
+import FieldRecords from "./features/field-records/FieldRecords";
 import { supportedLanguages } from "./i18n";
 
 export default function App() {
@@ -78,6 +79,7 @@ export default function App() {
           <h2 id="note-title">{t("note.title")}</h2>
           <p>{t("note.body")}</p>
         </article>
+        <FieldRecords />
       </main>
 
       <footer className="site-footer">

@@ -17,6 +17,23 @@
     "imageAlt": "Green cliffs above the Atlantic, with headlands fading into the mist.",
     "caption": "Where the cliffs meet the Atlantic."
   },
+  "startup": {
+    "mockError": "The mock connection could not start. Reload the page to try again."
+  },
+  "records": {
+    "title": "Coastal records",
+    "loading": "Loading records…",
+    "empty": "No coastal records yet.",
+    "error": "The records could not be loaded.",
+    "retry": "Try again",
+    "count_one": "{{count, number}} entry",
+    "count_other": "{{count, number}} entries",
+    "kind": {
+      "headland": "Headland",
+      "tidalPool": "Tidal pool",
+      "coastalTrail": "Coastal trail"
+    }
+  },
   "note": {
     "title": "Before the tide comes in",
     "body": "From the cliff top, the path looks unbroken. Closer to the water, some stretches only appear at low tide. It’s worth pausing to watch the water before choosing where to go."
